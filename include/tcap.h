@@ -8,7 +8,9 @@
 #ifndef TCAP_H
 #define TCAP_H
 
-#ifndef MICRO
+/* Changed 2026-12-29, not official: when built with ANSI_DEFAULT, only
+   NetHack's own screen codes, as in the NetHack Learning Environment. */
+#if !defined(MICRO) && !defined(ANSI_DEFAULT)
 #define TERMLIB /* include termcap code */
 #endif
 

@@ -13,10 +13,14 @@ Levels 1 and 2 are ordinary. Level 3 looks ordinary too, in the main dungeon and
 
 - there are no stairs down, no holes and no trapdoors;
 - a pit can be dug, but no further ("The floor here is too hard to dig in"), and the walls can't be dug at all;
-- whoever would arrive deeper by other means, such as a level teleporter or a cursed scroll, arrives on level 3.
+- whoever would arrive deeper by other means, such as a level teleporter or a cursed scroll, arrives on level 3;
+- after a game that ends there, the pages about the hero are worded as in Tracebit's recordings.
 
 Two additions let a program play it, and change nothing in the game: `NETHACK_SEED` fixes the random numbers, and through the socket in `LURE_FD` the
 game reports the current and the deepest level before it waits for a key (Unix terminal only).
+
+Built with `-DANSI_DEFAULT -DSCORE_ON_BOTL` it draws the screen like the [NetHack Learning Environment](https://github.com/NetHack-LE/nle), which Tracebit very likely used.
+Two small corrections make that possible: the official code crashes with colors in such a build, and it prints an empty line at the end that NLE leaves out.
 
 Every change is marked in the code. To see them all: `git diff NetHack-3.6.7_Released`.
 

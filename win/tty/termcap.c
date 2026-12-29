@@ -169,6 +169,10 @@ int *wid, *hgt;
                         Sprintf(hilites[i], "\033[0;3%dm", i);
                     }
             }
+        /* Changed 2026-12-29, not official: these were left unset, and the
+           game crashed. NetHack Learning Environment sets them as well. */
+        hilites[CLR_GRAY] = hilites[NO_COLOR] = nullstr;
+        hilites[CLR_BLACK] = hilites[CLR_BLUE];
 #endif /* TEXTCOLOR */
         *wid = CO;
         *hgt = LI;
