@@ -781,6 +781,13 @@ sys_random_seed()
     unsigned long seed = 0L;
     unsigned long pid = (unsigned long) getpid();
     boolean no_seed = TRUE;
+    /* Changed 2026-12-29, not official: a fixed seed. */
+    const char *fixed = getenv("NETHACK_SEED");
+
+    if (fixed) {
+        has_strong_rngseed = FALSE; /* reseed_random() must leave it alone */
+        return strtoul(fixed, (char **) 0, 10);
+    }
 #ifdef DEV_RANDOM
     FILE *fptr;
 

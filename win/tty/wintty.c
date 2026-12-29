@@ -3506,7 +3506,26 @@ tty_nhgetch()
         i = randomkey();
     } else {
 #ifdef UNIX
-        i = (++nesting == 1)
+        /* Changed 2026-12-29, not official: report the depth.
+           The parent drains the flushed tty before supplying one byte.
+           Keep progress off the display and independent of status options. */
+        ++nesting;
+        if (getenv("LURE_FD")) {
+            int fd = atoi(getenv("LURE_FD"));
+            int state[3];
+
+            state[0] = u.uz.dlevel ? depth(&u.uz) : 0;
+            state[1] = deepest_lev_reached(FALSE);
+            state[2] = program_state.gameover;
+            /* A pty may deliver its last write after the socket packet. */
+            if (write(fileno(stdout), "", 1) != 1
+                || write(fd, (genericptr_t) state, sizeof state)
+                       != sizeof state
+                || read(fd, (genericptr_t) &nestbuf, 1) != 1)
+                _exit(EXIT_FAILURE);
+            i = (int) (unsigned char) nestbuf;
+        } else
+            i = (nesting == 1)
               ? tgetch()
               : (read(fileno(stdin), (genericptr_t) &nestbuf, 1) == 1)
                   ? (int) nestbuf : EOF;
